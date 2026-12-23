@@ -1,0 +1,101 @@
+# Rules for making test, key and rub (rubric) markdown from .mc files
+## Lines starting with # are comments
+## !NAME value: special settings
+## CMD pattern: general rule
+## output names followed by a colon: specific rule for the command above
+
+## Patterns (see lect.py)
+## %% rest of paragraph; %! discard; ^CMD use another command
+## \n newline; @Q @A @a question, option and part counters
+
+################################################################
+
+# Specials
+
+!SEP -{30,}
+!BLANK \_\_\_\_\_\_\_\_\_\_
+!RAW CODE SHOWCODE SSCODE DOCODE OUTCODE
+
+################################################################
+
+# Inline commands (replaced anywhere in non-code text)
+# Indicated by the braces
+
+{R} $\mathcal{R}$
+{blank} \_\_\_\_\_\_\_\_\_\_
+
+################################################################
+
+# Code (knitr)
+
+CODE ```{r include=FALSE}\n%%\n```
+SHOWCODE ```{r eval=FALSE}\n%%\n```
+## SHOWCODE with space before (pdf)
+SSCODE \vspace{2ex plus 12ex}\pagebreak[3]\n```{r eval=FALSE}\n%%\n```
+DOCODE ```{r}\n%%\n```
+OUTCODE ```{r echo=FALSE}\n%%\n```
+
+################################################################
+
+# Document
+
+TITLE # %%\n\n*Version `r version`*
+key: # %% (answer key)\n\n*Version `r version`*
+rub: # %% (marking rubric)\n\n*Version `r version`*
+
+## Made by scramble.py; sets R variable version
+## Test pages show the version and are numbered from 2, after the cover page (see tests.mk)
+VERSION \testpages{%%}\n```{r include=FALSE}\n version <- %%\n```
+key rub: ```{r include=FALSE}\n version <- %%\n```
+
+HEAD ## %%
+
+INSTRUCTION %%
+key rub: %!
+
+COMMENT *%%*
+## COMMENT with space before (pdf)
+SCOMMENT \vspace{2ex plus 12ex}\pagebreak[3]\n*%%*
+
+NOTE %!
+
+PAGE \newpage
+key rub: %!
+
+################################################################
+
+# Questions
+
+Q \vspace{2ex plus 8ex}\pagebreak[3]\n**@Q.** %%
+
+## MC options (paragraphs with no command)
+DEFCOMM **@A.** %%
+
+## Correct option
+STAR ^DEFCOMM %%
+key rub: **@A.** **%%** (*answer*)
+
+## Explicit key (e.g., for multiple correct answers)
+KEY %!
+key rub: **Answer: %%**
+
+## Alternative option with partial (or full) credit, e.g., ALT D 0.6; ALT D gives 1 point
+## lect.py fills ALT out to letter, points, and "point" or "points"
+ALT %!
+key rub: *Alternative option %1 gets %2 %3*
+
+SQ \vspace{1ex plus 6ex}\n**@a)** %%
+
+ASPACE \vspace{%%}
+key rub: %!
+
+ANS %!
+key rub: > **Answer:** %%
+
+RUB %!
+key rub: > *Rubric:* %%
+
+MARK %!
+rub: > **Marking:** %%
+
+FIG ![](%%){height=40%}

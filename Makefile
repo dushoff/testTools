@@ -19,6 +19,33 @@ Sources += $(wildcard *.md)
 
 ######################################################################
 
+Ignore += *.docx
+
+## Word to .mc; rules for writing the Word file are in wordmc.py
+## Errors stop make; to see the .mc anyway: python wordmc.py exampleTest.docx
+-include makestuff/python.def
+
+Ignore += *_media exampleTest.*
+## exampleTest.mc: exampleTest.docx wordmc.py
+.PRECIOUS: %.mc
+%.mc: %.docx wordmc.py
+	$(PITHRO)
+
+######################################################################
+
+## Tests, keys, rubrics and scantron files
+testnames = exampleTest
+versions = 1 2 3 4
+-include tests.mk
+
+## exampleTest.test.pdf: exampleTest.docx
+## exampleTest.2.test.pdf: exampleTest.docx
+## exampleTest.2.key.pdf: exampleTest.docx
+## exampleTest.2.rub.pdf: exampleTest.docx
+## exampleTest.scantron.csv: exampleTest.docx
+
+######################################################################
+
 ### Makestuff
 
 Ignore += makestuff
