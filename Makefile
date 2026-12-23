@@ -1,11 +1,5 @@
-## This is [project.Makefile] …
-## make ghrepo_<public/private>
-## Add project info to Makefile (probably optional)
-## make sync
-## … before working here.
+## This is testTools
 
-## This section is for Dushoff-style vim-setup and vim targeting
-## You can delete it if you don't want it
 current: target
 -include target.mk
 Ignore = target.mk
@@ -13,13 +7,19 @@ Ignore = target.mk
 vim_session:
 	bash -ic "vmt"
 
+Sources = Makefile
+
 ## -include makestuff/perl.def
 
 ######################################################################
 
-### Makestuff
+Sources += $(wildcard *.md)
 
-Sources += Makefile
+## claude.md
+
+######################################################################
+
+### Makestuff
 
 Ignore += makestuff
 msrepo = https://github.com/dushoff
